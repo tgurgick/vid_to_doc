@@ -12,7 +12,6 @@ import os
 import re
 from pathlib import Path
 from typing import Optional, Union
-from urllib.parse import urlparse, parse_qs
 
 import yt_dlp
 from rich.console import Console
@@ -40,33 +39,6 @@ def is_youtube_url(url: str) -> bool:
     ]
     
     return any(re.match(pattern, url) for pattern in youtube_patterns)
-
-
-def extract_video_id(url: str) -> Optional[str]:
-    """Extract the video ID from a YouTube URL.
-    
-    Args:
-        url: The YouTube URL
-        
-    Returns:
-        The video ID or None if not found
-    """
-    # Handle youtu.be URLs
-    if 'youtu.be' in url:
-        return url.split('/')[-1].split('?')[0]
-    
-    # Handle youtube.com URLs
-    parsed_url = urlparse(url)
-    if parsed_url.hostname in ['www.youtube.com', 'youtube.com']:
-        if parsed_url.path == '/watch':
-            query_params = parse_qs(parsed_url.query)
-            return query_params.get('v', [None])[0]
-        elif parsed_url.path.startswith('/embed/'):
-            return parsed_url.path.split('/')[-1]
-        elif parsed_url.path.startswith('/v/'):
-            return parsed_url.path.split('/')[-1]
-    
-    return None
 
 
 def sanitize_filename(filename: str) -> str:
