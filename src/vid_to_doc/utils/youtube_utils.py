@@ -250,4 +250,4 @@ def get_video_info(url: str) -> dict:
                 'formats': [f.get('format_note', 'Unknown') for f in info.get('formats', [])[:5]]
             }
     except Exception as e:
-        raise YouTubeDownloadError(f"Failed to get video info: {e}") 
+        raise YouTubeDownloadError(f"Failed to get video info: {e}")
