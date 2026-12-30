@@ -943,13 +943,5 @@ def version() -> None:
     console.print(f"vid-to-doc version {__version__}")
 
 
-# Create a standalone version command that doesn't require configuration
-@click.command()
-def version_standalone() -> None:
-    """Show version information."""
-    from . import __version__
-    console.print(f"vid-to-doc version {__version__}")
-
-
 if __name__ == "__main__":
     main() 
