@@ -8,7 +8,6 @@ and applicable copyright laws. Only download content you own or have permission 
 For more information, see YouTube's Terms of Service: https://www.youtube.com/t/terms
 """
 
-import os
 import re
 from pathlib import Path
 from typing import Optional, Union

@@ -5,7 +5,7 @@ import time
 import math
 import random
 from pathlib import Path
-from typing import Optional, Dict, Any
+from typing import Optional
 
 import openai
 import soundfile as sf
@@ -105,7 +105,6 @@ class Transcriber:
         model = model or self.model
         file_size = audio_path.stat().st_size
         transcript = None
-        start_time = time.time()
         
         if file_size <= self.MAX_BYTES:
             try:
@@ -145,5 +144,4 @@ class Transcriber:
             except Exception as e:
                 raise TranscriptionError(f"Chunked transcription failed: {e}")
         
-        elapsed = time.time() - start_time
         return transcript 

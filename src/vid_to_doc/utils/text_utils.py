@@ -2,8 +2,7 @@
 
 import re
 from pathlib import Path
-from typing import List, Dict, Optional, Tuple
-from datetime import timedelta
+from typing import List, Dict
 
 from ..models.exceptions import TextProcessingError
 
@@ -71,9 +70,6 @@ def format_timestamp(seconds: float, format_type: str = "standard") -> str:
         raise TextProcessingError("Seconds must be a non-negative number")
     
     try:
-        # Convert to timedelta for easier formatting
-        delta = timedelta(seconds=seconds)
-        
         if format_type == "standard":
             # Format: HH:MM:SS
             total_seconds = int(seconds)
