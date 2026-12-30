@@ -112,30 +112,6 @@ class TestAudioExtractor:
 
     @patch("pathlib.Path.exists", return_value=True)
     @patch("src.vid_to_doc.core.audio_extractor.VideoFileClip")
-    def test_extract_sample_with_subclip_fallback(self, mock_video_clip, mock_exists):
-        """Test sample extraction using subclip method (MoviePy v1)."""
-        # Setup mock
-        mock_video = Mock()
-        mock_video.duration = 60.0
-        mock_sample_clip = Mock()
-        mock_audio = Mock()
-        mock_sample_clip.audio = mock_audio
-        # Remove subclipped method to test fallback
-        del mock_video.subclipped
-        mock_video.subclip.return_value = mock_sample_clip
-        mock_video_clip.return_value.__enter__.return_value = mock_video
-
-        # Test
-        video_path = Path("test_video.mp4")
-        result = AudioExtractor.extract_sample(video_path, 15)
-
-        # Assertions
-        expected_output = video_path.with_name("test_video_sample_15s.wav")
-        assert result == expected_output
-        mock_video.subclip.assert_called_once_with(22.5, 37.5)
-
-    @patch("pathlib.Path.exists", return_value=True)
-    @patch("src.vid_to_doc.core.audio_extractor.VideoFileClip")
     def test_extract_sample_video_too_short(self, mock_video_clip, mock_exists):
         """Test sample extraction when video is too short."""
         # Setup mock

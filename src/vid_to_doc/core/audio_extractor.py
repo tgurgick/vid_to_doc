@@ -103,12 +103,7 @@ class AudioExtractor:
                 end_time = start_time + duration
                 
                 # Extract sample clip
-                try:
-                    # Try subclipped method (MoviePy v2+)
-                    sample_clip = video.subclipped(start_time, end_time)
-                except AttributeError:
-                    # Fallback to subclip method (MoviePy v1)
-                    sample_clip = video.subclip(start_time, end_time)
+                sample_clip = video.subclipped(start_time, end_time)
                 
                 audio = sample_clip.audio
                 if audio is None:
