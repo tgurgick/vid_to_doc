@@ -1,5 +1,5 @@
 openai>=1.0.0
-moviepy>=1.0.3
+moviepy>=2.1.0
 python-dotenv>=1.0.0
 soundfile>=0.12.1
 click>=8.0.0
