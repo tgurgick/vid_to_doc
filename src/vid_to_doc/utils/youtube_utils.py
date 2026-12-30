@@ -250,47 +250,4 @@ def get_video_info(url: str) -> dict:
                 'formats': [f.get('format_note', 'Unknown') for f in info.get('formats', [])[:5]]
             }
     except Exception as e:
-        raise YouTubeDownloadError(f"Failed to get video info: {e}")
-
-
-def list_available_formats(url: str) -> list:
-    """List available formats for a YouTube video.
-    
-    ⚠️ EDUCATIONAL USE ONLY: This function is for educational and non-commercial 
-    testing purposes only. Ensure compliance with YouTube's Terms of Service.
-    
-    Args:
-        url: The YouTube URL
-        
-    Returns:
-        List of available formats
-        
-    Raises:
-        YouTubeDownloadError: If format listing fails
-    """
-    if not is_youtube_url(url):
-        raise YouTubeDownloadError(f"Invalid YouTube URL: {url}")
-    
-    ydl_opts = {
-        'quiet': True,
-        'no_warnings': True,
-    }
-    
-    try:
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(url, download=False)
-            formats = []
-            
-            for f in info.get('formats', []):
-                format_info = {
-                    'format_id': f.get('format_id', 'Unknown'),
-                    'ext': f.get('ext', 'Unknown'),
-                    'resolution': f.get('resolution', 'Unknown'),
-                    'filesize': f.get('filesize', 'Unknown'),
-                    'format_note': f.get('format_note', 'Unknown'),
-                }
-                formats.append(format_info)
-            
-            return formats
-    except Exception as e:
-        raise YouTubeDownloadError(f"Failed to list formats: {e}") 
+        raise YouTubeDownloadError(f"Failed to get video info: {e}") 
