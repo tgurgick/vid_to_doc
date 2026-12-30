@@ -245,7 +245,7 @@ class OpenAIService:
         """
         try:
             # Make a simple API call to test the key
-            response = openai.models.list()
+            openai.models.list()
             return True
         except Exception as e:
             raise APIError(f"Invalid API key: {e}")

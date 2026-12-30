@@ -1,6 +1,5 @@
 """File operation utilities for the vid_to_doc package."""
 
-import os
 from pathlib import Path
 from typing import List
 

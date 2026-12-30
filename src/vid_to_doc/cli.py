@@ -8,14 +8,13 @@ from dataclasses import dataclass
 import click
 from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, TextColumn
-from rich.prompt import Confirm
 
-from .models.config import Config, load_config
+from .models.config import load_config
 from .core.audio_extractor import AudioExtractor
 from .core.transcriber import Transcriber
 from .core.summarizer import Summarizer
 from .core.doc_generator import DocGenerator
-from .utils.file_utils import get_video_files_from_folder, save_text_to_file, ensure_output_directory
+from .utils.file_utils import get_video_files_from_folder, save_text_to_file
 from .utils.youtube_utils import download_youtube_video, get_video_info, is_youtube_url
 from .utils.logging_utils import setup_logging, get_logger
 
